@@ -26,10 +26,10 @@ const { title, href, label, reverse } = Astro.props;
     overflow: hidden;
     background: #091f3c;
     color: white;
-    min-height: 39vw;
+    min-height: clamp(340px, 29vw, 460px);
     display: flex;
     align-items: center;
-    padding: 6vw var(--gutter);
+    padding: 48px var(--page-edge);
   }
   article {
     position: relative;
@@ -52,11 +52,12 @@ const { title, href, label, reverse } = Astro.props;
     mask-image: linear-gradient(270deg, transparent, black 55%);
   }
   h2 {
-    font-size: 3vw;
+    font-size: clamp(28px, 2.1vw, 32px);
   }
   p {
-    font-size: 1.5vw;
+    font-size: 16px;
+    max-width: 465px;
     line-height: 2;
-    margin: 1.8vw 0 2.6vw;
+    margin: 16px 0 26px;
   }
 </style>

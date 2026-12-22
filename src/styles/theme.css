@@ -5,7 +5,9 @@
   display: none !important;
 }
 html {
-  scroll-padding-top: 106px;
+  --header-height: 82px;
+  --page-edge: max(6.36vw, (100vw - 1320px) / 2);
+  scroll-padding-top: var(--header-height);
 }
 body {
   margin: 0;
@@ -16,7 +18,7 @@ body {
     sans-serif;
 }
 main {
-  min-height: calc(100vh - 104px);
+  min-height: calc(100vh - var(--header-height));
   --gutter: max(6.36vw, (100vw - 1440px)/2);
 }
 h1,
@@ -59,8 +61,9 @@ button {
   background: var(--orange);
   color: white;
   border-radius: 4px;
-  line-height: 54px;
-  padding: 0 32px;
+  font-size: 16px;
+  line-height: 46px;
+  padding: 0 24px;
   font-weight: bold;
 }
 .action:hover {

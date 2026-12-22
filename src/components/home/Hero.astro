@@ -56,7 +56,7 @@ import { slides } from "../../data/home.json";
 <style>
   .hero {
     position: relative;
-    height: 49.4vw;
+    height: 43vw;
     overflow: hidden;
     background: #edf1f6;
   }
@@ -80,7 +80,21 @@ import { slides } from "../../data/home.json";
     }
   }
   .visual {
-    background: left -0.38vw/100% auto no-repeat;
+    background-repeat: no-repeat;
+  }
+  .rotor .visual {
+    /* Keep the complete rotor in view while extending the neutral left edge. */
+    background-position: right -1vw;
+    background-size: 90vw auto;
+  }
+  .rotor .visual::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 22%;
+    background: inherit;
+    background-position: left -1vw;
+    mask-image: linear-gradient(to right, black 48%, transparent);
   }
   .equipment .visual,
   .factory .visual {
@@ -94,21 +108,25 @@ import { slides } from "../../data/home.json";
   }
   .caption {
     position: relative;
-    padding: 16vw 0 0 6.36%;
+    top: 45%;
+    transform: translateY(-50%);
+    padding-left: var(--page-edge);
   }
   h1,
   h2 {
-    font-size: 3.7vw;
+    font-size: clamp(32px, 2.85vw, 46px);
+    line-height: 1.35;
   }
   p {
-    font-size: 1.52vw;
+    font-size: clamp(16px, 1.2vw, 19px);
+    margin: 16px 0 0;
   }
   .hero > button {
     position: absolute;
     top: 45%;
     width: 4vw;
     color: #103e79;
-    font-size: 4vw;
+    font-size: 42px;
     opacity: 0;
   }
   .hero:hover > button,
@@ -120,15 +138,15 @@ import { slides } from "../../data/home.json";
   }
   .dots {
     position: absolute;
-    left: 6.36%;
+    left: var(--page-edge);
     bottom: 8%;
     display: flex;
     gap: 10px;
   }
   .dots button {
-    width: 50px;
+    width: 36px;
     height: 28px;
-    background: linear-gradient(#8595a8, #8595a8) center/100% 4px no-repeat;
+    background: linear-gradient(#8595a8, #8595a8) center/100% 3px no-repeat;
   }
   .dots [aria-pressed="true"] {
     background-image: linear-gradient(var(--blue), var(--blue));
