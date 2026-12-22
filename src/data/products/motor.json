@@ -1,0 +1,13 @@
+{
+  "id": "motor",
+  "category": "motor",
+  "order": 2,
+  "name": "气动马达叶片",
+  "use": "配合气动马达转子，将压缩空气的能量转化为旋转动力。",
+  "images": [
+    {
+      "src": "/images/third.png",
+      "crop": "right"
+    }
+  ]
+}

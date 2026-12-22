@@ -1,0 +1,57 @@
+<details>
+  <summary>在线留言</summary>
+  <form>
+    <p>表单仅供预览，暂不接收留言。</p>
+    <label>
+      姓名
+      <input autocomplete="off" />
+    </label>
+    <label>
+      联系电话
+      <input type="tel" autocomplete="off" />
+    </label>
+    <label>
+      电子邮箱
+      <input type="email" autocomplete="off" />
+    </label>
+    <label>
+      留言内容<textarea rows="5"></textarea>
+    </label>
+    <button class="action" disabled>
+      暂未开放提交
+    </button>
+  </form>
+</details>
+<style>
+  details {
+    margin-top: 36px;
+  }
+  summary {
+    cursor: pointer;
+    display: list-item;
+    background: var(--blue);
+    color: white;
+    text-align: center;
+    line-height: 56px;
+    font-weight: bold;
+  }
+  form {
+    max-width: 760px;
+    margin: 30px auto;
+  }
+  label {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    margin-bottom: 20px;
+  }
+  input,
+  textarea {
+    font: inherit;
+    padding: 8px;
+    border: 1px solid #98adc4;
+  }
+  button {
+    background: #64758a;
+    cursor: default;
+  }
+</style>

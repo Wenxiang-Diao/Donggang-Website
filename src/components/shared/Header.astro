@@ -1,0 +1,62 @@
+---
+import { links } from "../../data/navigation";
+import company from "../../data/contact.json";
+const path = Astro.url.pathname;
+---
+
+<header>
+  <a href="/">
+    <img width="84" height="63" src="/images/logo.svg" alt="" />
+    {company.name}
+  </a>
+  <nav aria-label="主导航">
+    {links.map(([href, label]) => (
+      <a
+        href={href}
+        aria-current={
+          (href === "/" ? path === href : path.startsWith(href))
+            ? "page"
+            : undefined
+        }
+      >
+        {label}
+      </a>
+    ))}
+  </nav>
+</header>
+<style>
+  header,
+  nav,
+  a {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    justify-content: space-between;
+    background: white;
+    padding: 0 6.36%;
+    box-shadow: 0 2px 12px #102e5414;
+  }
+  header > a {
+    gap: 12px;
+    color: var(--blue);
+    font-weight: bold;
+    font-size: clamp(18px, 1.67vw, 28px);
+  }
+  nav {
+    gap: 3vw;
+    font-size: clamp(16px, 1.36vw, 23px);
+    font-weight: bold;
+  }
+  nav a {
+    height: 104px;
+  }
+  nav a:hover,
+  [aria-current] {
+    color: #104795;
+    box-shadow: inset 0 -4px var(--orange);
+  }
+</style>

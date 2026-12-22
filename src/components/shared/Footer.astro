@@ -1,0 +1,46 @@
+---
+import c from "../../data/contact.json";
+---
+
+<footer>
+  <div>
+    <img src="/images/logo.svg" alt="" />
+    {c.name}
+  </div>
+  <address>
+    联系人　{c.person || "待填写"}
+    <br />
+    电话　{c.phone || "待填写"}
+    <br />
+    地址　{c.address || "待填写"}
+  </address>
+  <a class="action" href="/contact/">
+    联系我们　→
+  </a>
+</footer>
+<style>
+  footer,
+  div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2vw;
+  }
+  footer {
+    padding: 4vw 6.36%;
+    background: #eff4fa;
+  }
+  footer div {
+    font-weight: bold;
+    gap: 14px;
+    color: #103e84;
+    font-size: clamp(17px, 1.6vw, 24px);
+  }
+  footer img {
+    width: 72px;
+  }
+  address {
+    font-style: normal;
+    line-height: 2;
+  }
+</style>

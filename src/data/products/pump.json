@@ -1,0 +1,13 @@
+{
+  "id": "pump",
+  "category": "pump",
+  "order": 1,
+  "name": "真空泵叶片",
+  "use": "用于旋片式真空泵的抽气组件。",
+  "images": [
+    {
+      "src": "/images/second.png",
+      "crop": "right"
+    }
+  ]
+}

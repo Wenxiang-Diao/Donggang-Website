@@ -1,0 +1,102 @@
+---
+import c from "../../data/contact.json";
+---
+
+<aside aria-label="快捷工具">
+  <div id="shortcuts">
+    <button aria-label="返回顶部">
+      <svg viewBox="0 0 24 24">
+        <path d="m3 16 9-9 9 9" />
+      </svg>
+    </button>
+    <a href="/contact/#phone" aria-label="联系电话">
+      <svg viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M3 4l4-2 4 6-3 3q2 4 6 6l3-3 5 4-2 4Q6 22 3 4Z"
+        />
+      </svg>
+      <span>电话　{c.phone || "待填写"}</span>
+    </a>
+    <a href="/contact/#email" aria-label="企业邮箱">
+      <svg viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <path d="m2 6 10 7 10-7" />
+      </svg>
+      <span>邮箱　{c.email || "待填写"}</span>
+    </a>
+    <button aria-label="前往底部">
+      <svg viewBox="0 0 24 24">
+        <path d="m3 8 9 9 9-9" />
+      </svg>
+    </button>
+  </div>
+  <button
+    aria-controls="shortcuts"
+    aria-expanded="true"
+    aria-label="收起快捷工具"
+  >
+    <svg viewBox="0 0 24 24">
+      <path d="m8 3 9 9-9 9" />
+    </svg>
+  </button>
+</aside>
+<script>
+  const tools = document.getElementById("shortcuts")!;
+  const [up, down] = tools.querySelectorAll("button");
+  up.onclick = () => window.scrollTo(0, 0);
+  down.onclick = () => window.scrollTo(0, document.body.scrollHeight);
+  const toggle = tools.nextElementSibling as HTMLButtonElement;
+  toggle.onclick = () => {
+    tools.hidden = !tools.hidden;
+    toggle.setAttribute("aria-expanded", String(!tools.hidden));
+    toggle.ariaLabel = tools.hidden ? "展开快捷工具" : "收起快捷工具";
+  };
+</script>
+<style>
+  aside {
+    position: fixed;
+    right: 0;
+    bottom: 8vh;
+    z-index: 12;
+    color: white;
+  }
+  a,
+  button {
+    display: grid;
+    place-items: center;
+    background: #064b93;
+    width: 52px;
+    height: 54px;
+    position: relative;
+  }
+  a:hover,
+  button:hover {
+    background: #103869;
+  }
+  svg {
+    width: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+  }
+  aside > button {
+    margin-top: 6px;
+  }
+  [aria-expanded="false"] svg {
+    transform: rotate(180deg);
+  }
+  span {
+    display: none;
+    position: absolute;
+    right: 100%;
+    white-space: nowrap;
+    background: #103869;
+    padding: 0 20px;
+    line-height: 54px;
+  }
+  a:hover span,
+  a:focus span {
+    display: block;
+  }
+</style>

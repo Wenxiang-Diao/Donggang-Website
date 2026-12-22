@@ -1,0 +1,25 @@
+---
+import Site from "../layouts/Site.astro";
+import Banner from "../components/shared/Banner.astro";
+import Details from "../components/contact/Details.astro";
+import Map from "../components/contact/Map.astro";
+import Message from "../components/contact/Message.astro";
+---
+
+<Site title="联系我们">
+  <Banner title="联系我们" kind="company" />
+  <div class="wrap">
+    <section>
+      <Details />
+      <Map />
+    </section>
+    <Message />
+  </div>
+</Site>
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+  }
+</style>

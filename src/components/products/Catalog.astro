@@ -1,0 +1,185 @@
+---
+import { categories, products } from "../../data/catalog";
+import ProductGrid from "./ProductGrid.astro";
+---
+
+<section id="product-list">
+  <aside class="categories">
+    <h2>产品分类</h2>
+    <div id="filters">
+      {Object.entries({ all: "全部产品", ...categories }).map(
+        ([key, label]) => (
+          <button data-key={key} aria-pressed={key === "all"}>
+            {label}
+            <small>
+              {
+                products.filter((p) => key === "all" || p.category === key)
+                  .length
+              }
+            </small>
+          </button>
+        ),
+      )}
+    </div>
+  </aside>
+  <div>
+    <div class="heading">
+      <h2>产品展示</h2>
+      <form role="search">
+        <input
+          type="search"
+          name="q"
+          placeholder="请输入产品名称"
+          aria-label="产品名称"
+        />
+        <button>搜索</button>
+      </form>
+    </div>
+    <p id="summary" role="status"></p>
+    <ProductGrid />
+    <button class="reset" hidden>
+      清除筛选
+    </button>
+  </div>
+</section>
+<script>
+  const root = document.getElementById("product-list")!;
+  const input = root.querySelector("input")!;
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-key]")];
+  const cards = [
+    ...root.querySelectorAll<HTMLAnchorElement>("[data-category]"),
+  ];
+  const reset = root.querySelector<HTMLButtonElement>(".reset")!;
+  function render() {
+    const params = new URLSearchParams(location.search);
+    const category =
+      buttons.find((b) => b.dataset.key === params.get("category"))?.dataset
+        .key || "all";
+    input.value = params.get("q") || "";
+    const term = input.value.trim().toLowerCase();
+    buttons.forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.key === category)),
+    );
+    let count = 0;
+    for (const card of cards) {
+      card.hidden =
+        (category !== "all" && category !== card.dataset.category) ||
+        !card.dataset.name!.toLowerCase().includes(term);
+      if (!card.hidden) count++;
+      card.search = params.toString();
+    }
+    root.querySelector("#summary")!.textContent = count
+      ? "共 " + count + " 款产品 · 图片为示意图"
+      : "未找到匹配的产品，请更换名称或分类。";
+    reset.hidden = !term && category === "all";
+  }
+  function filter(key?: string) {
+    const params = new URLSearchParams();
+    if (key && key !== "all") params.set("category", key);
+    if (input.value.trim()) params.set("q", input.value.trim());
+    history.replaceState(
+      null,
+      "",
+      location.pathname + (params.size ? "?" + params : ""),
+    );
+    render();
+  }
+  buttons.forEach((b) => (b.onclick = () => filter(b.dataset.key)));
+  root.querySelector("form")!.onsubmit = (e) => {
+    e.preventDefault();
+    filter(
+      buttons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset
+        .key,
+    );
+  };
+  reset.onclick = () => {
+    input.value = "";
+    filter();
+  };
+  render();
+  window.addEventListener("pageshow", render);
+</script>
+<style>
+  #product-list,
+  #detail,
+  #news-list {
+    padding: 46px var(--gutter) 80px;
+  }
+  #product-list {
+    display: grid;
+    grid-template-columns: clamp(192px, 16vw, 265px) 1fr;
+    gap: 3vw;
+  }
+  .categories h2 {
+    background: #103e79;
+    color: white;
+    font-size: 23px;
+    padding: 14px 20px;
+  }
+  #filters button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 17px 16px;
+    border-bottom: 1px solid #dae2ed;
+    background: #f5f8fc;
+    font-size: clamp(15px, 1.18vw, 19px);
+  }
+  #filters small {
+    color: #536983;
+    font-size: 15px;
+  }
+  #filters button:hover,
+  #filters [aria-pressed="true"] {
+    color: #0c478c;
+    background: #e5effc;
+    font-weight: 700;
+    box-shadow: inset 4px 0 #d75500;
+  }
+  .heading,
+  form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .heading {
+    border-bottom: 1px solid #dfe6ef;
+    padding-bottom: 17px;
+  }
+  form {
+    height: 46px;
+    width: min(380px, 32vw);
+  }
+  input {
+    border: 1px solid #a8b7ca;
+    border-radius: 4px 0 0 4px;
+    padding: 0 14px;
+    height: 100%;
+    min-width: 0;
+    flex: 1;
+    font-size: 16px;
+  }
+  form button {
+    background: #bb4c00;
+    color: white;
+    padding: 0 25px;
+    line-height: 46px;
+    border-radius: 0 4px 4px 0;
+    font-weight: bold;
+  }
+  form button:hover {
+    background: #993b00;
+  }
+  #summary {
+    font-size: 15px;
+    color: #536983;
+    margin: 15px 0 22px;
+  }
+
+  .reset {
+    color: var(--orange);
+    text-decoration: underline;
+    padding: 10px 0;
+  }
+</style>

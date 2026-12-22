@@ -1,0 +1,44 @@
+---
+import "../styles/theme.css";
+import Header from "../components/shared/Header.astro";
+import Footer from "../components/shared/Footer.astro";
+import QuickTools from "../components/shared/QuickTools.astro";
+import company from "../data/contact.json";
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/images/logo.svg" />
+    <title>{title} | {company.name}</title>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <QuickTools />
+    <script>
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            entry.target.classList.remove("waiting");
+            observer.unobserve(entry.target);
+          }
+      });
+      document.querySelectorAll(".reveal").forEach((el) => {
+        if (el.getBoundingClientRect().top > innerHeight) {
+          el.classList.add("waiting");
+          observer.observe(el);
+        }
+      });
+    </script>
+  </body>
+</html>

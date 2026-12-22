@@ -1,0 +1,62 @@
+---
+interface Props {
+  title: string;
+  href: string;
+  label: string;
+  reverse?: boolean;
+}
+const { title, href, label, reverse } = Astro.props;
+---
+
+<section class:list={["reveal", { reverse }]}>
+  <div></div>
+  <article>
+    <h2>{title}</h2>
+    <p>
+      <slot />
+    </p>
+    <a href={href} class="action">
+      {label}
+    </a>
+  </article>
+</section>
+<style>
+  section {
+    position: relative;
+    overflow: hidden;
+    background: #091f3c;
+    color: white;
+    min-height: 39vw;
+    display: flex;
+    align-items: center;
+    padding: 6vw var(--gutter);
+  }
+  article {
+    position: relative;
+    width: 42%;
+  }
+  div {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 65%;
+    background: url(/images/second.png) left 12%/201% auto no-repeat;
+    mask-image: linear-gradient(90deg, transparent, black 50%);
+  }
+  .reverse {
+    justify-content: flex-end;
+  }
+  .reverse div {
+    left: 0;
+    width: 60%;
+    background: url(/images/first.png) left 88%/201% auto no-repeat;
+    mask-image: linear-gradient(270deg, transparent, black 55%);
+  }
+  h2 {
+    font-size: 3vw;
+  }
+  p {
+    font-size: 1.5vw;
+    line-height: 2;
+    margin: 1.8vw 0 2.6vw;
+  }
+</style>

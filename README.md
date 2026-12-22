@@ -1,0 +1,60 @@
+# 烟台市东港气动机械有限公司 · 中文电脑端官网
+
+Astro 静态网站，使用 TypeScript、组件内 CSS 和本地内容文件。当前为开发预览，图片为示意素材，新闻为空，地图及留言接收尚未接入。请勿在公开仓库中写入未公开资料或服务密钥。
+
+## 本地运行
+
+使用 Node.js 22.22 和 npm 10 测试。
+
+```sh
+npm ci
+npm run dev
+```
+
+打开终端提示的本机网址。Ctrl+C 停止。提交前运行 `npm run check` 和 `npm run build`。运行 `npm run preview` 可检查 dist 中的静态产物。
+
+## 修改位置
+
+| 需要修改 | 文件 |
+| --- | --- |
+| 组合页面、调整板块顺序 | src/pages/ 对应页面 |
+| 共用框架 | src/layouts/Site.astro |
+| 导航、页脚、快捷工具 | src/components/shared/ 和 src/data/navigation.ts |
+| 全站样式 | src/styles/theme.css |
+| 首页轮播、推荐产品标识 | src/data/home.json |
+| 企业介绍与核心优势 | src/components/about/ |
+| 单款产品 | src/data/products/ 下的 JSON |
+| 分类名称与字段校验 | src/data/catalog.ts |
+| 五列间距 | src/components/products/ProductGrid.astro |
+| 分类搜索、详情图片 | src/components/products/Catalog.astro 和 Gallery.astro |
+| 联系信息 | src/data/contact.json，电话、邮箱、地址等只填确认公开的信息 |
+| 新闻 | src/data/news/ 下每篇一个 Markdown 文件 |
+
+### 添加产品
+
+复制一份现有 JSON，设置唯一且长期不变的 id，例如 `pump-02`。order 越小越靠前。category 可选 tools、pump、motor。将成品图放入 public/images/products/，将 images 改为以下格式。crop 仅用于现有拼版示意图，正式照片请去掉这个字段。
+
+```json
+[{"src":"/images/products/pump-02.jpg"}]
+```
+
+多图时按顺序追加图片对象。第一张用于列表和首页推荐。若删除首页推荐产品，需同步调整 home.json 的 featured。检查产品列表、详情和首页推荐三处。
+
+### 发布新闻
+
+在 src/data/news/ 新增文件，例如 company-update.md。文件名用小写英文和连字符，发布后保留文件名以保持网址稳定。日期使用引号。
+
+```markdown
+---
+title: "新闻标题"
+date: "2026-01-01"
+---
+
+新闻正文
+```
+
+### 验收与恢复
+
+- 分类后按名称搜索，点图进入详情，按 Esc 关闭大图，再返回列表确认筛选条件。
+- 修改公开电话后检查联系页、页脚及快捷工具。检查新闻列表和全文。
+- 通过 Git 提交记录追踪修改。恢复某次已提交的修改可用 `git revert 提交编号`，检查构建后再推送。推送源码与正式部署分开进行。

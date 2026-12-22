@@ -1,0 +1,47 @@
+---
+import type { Product } from "../../data/catalog";
+interface Props {
+  image: Product["images"][number];
+  name: string;
+}
+const { image, name } = Astro.props;
+---
+
+<span class="frame">
+  {image.crop ? (
+    <span
+      class="sample"
+      role="img"
+      aria-label={name}
+      style={{
+        backgroundImage: "url(" + image.src + ")",
+        backgroundPosition: image.crop + " 94%",
+      }}
+    />
+  ) : (
+    <img src={image.src} alt={name} loading="lazy" />
+  )}
+</span>
+<style>
+  .frame {
+    display: block;
+    aspect-ratio: 1.26;
+    background: #eef2f7;
+    overflow: hidden;
+  }
+  img,
+  .sample {
+    display: block;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    background-size: 201% auto;
+    background-repeat: no-repeat;
+    transition: transform 0.25s;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .frame:hover > * {
+      transform: scale(1.04);
+    }
+  }
+</style>

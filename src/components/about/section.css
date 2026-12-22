@@ -1,0 +1,68 @@
+.split,
+.strength {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6vw;
+}
+.split h2,
+.strength h2 {
+  font-size: clamp(30px, 2.6vw, 44px);
+}
+.photo {
+  background: url(/images/second.png) left 94%/201% auto no-repeat;
+}
+.photo.pump {
+  background-position: right 94%;
+}
+.photo.motor {
+  background-image: url(/images/third.png);
+  background-position: right 94%;
+}
+.photo.texture {
+  background-position: right 6%;
+}
+.photo.shop {
+  background-position: left 12%;
+}
+.photo.machines {
+  background-image: url(/images/third.png);
+  background-position: left 88%;
+}
+
+.split,
+.strength {
+  padding: 6vw var(--gutter);
+}
+.split .photo {
+  aspect-ratio: 1.55;
+}
+.split p {
+  font-size: 20px;
+  line-height: 1.9;
+}
+.dark {
+  color: white;
+  background: #092446;
+}
+.strength {
+  grid-template-columns: 1fr 3fr;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+}
+.facts article {
+  border-top: 1px solid #7391b3;
+  padding-top: 20px;
+}
+.facts h3 {
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+.strength strong {
+  display: block;
+  font: 700 88px/1.2 Arial;
+  color: #ffa136;
+}

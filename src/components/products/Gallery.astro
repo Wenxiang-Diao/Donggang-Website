@@ -1,0 +1,113 @@
+---
+import type { Product } from "../../data/catalog";
+import Photo from "./Photo.astro";
+interface Props {
+  product: Product;
+}
+const { product: p } = Astro.props;
+---
+
+<div id="gallery">
+  <button id="large" aria-label="放大产品图片">
+    {p.images.map((image, i) => (
+      <div hidden={i !== 0}>
+        <Photo image={image} name={p.name} />
+      </div>
+    ))}
+  </button>
+  {p.images.length > 1 && (
+    <div id="thumbs">
+      {p.images.map((image, i) => (
+        <button aria-label={"查看图片 " + (i + 1)} aria-pressed={i === 0}>
+          <Photo image={image} name={p.name} />
+        </button>
+      ))}
+    </div>
+  )}
+  {p.images.some((i) => i.crop) && <small>产品示意图</small>}
+  <dialog aria-label="产品大图">
+    <button class="close" aria-label="关闭">
+      ×
+    </button>
+    <div id="zoom"></div>
+  </dialog>
+</div>
+<script>
+  const gallery = document.getElementById("gallery")!;
+  const dialog = gallery.querySelector("dialog")!;
+  const main = gallery.querySelector<HTMLButtonElement>("#large")!;
+  const thumbs = gallery.querySelectorAll<HTMLButtonElement>("#thumbs button");
+  thumbs.forEach(
+    (btn, i) =>
+      (btn.onclick = () => {
+        thumbs.forEach((el, j) =>
+          el.setAttribute("aria-pressed", String(i === j)),
+        );
+        main.querySelectorAll("div").forEach((el, j) => (el.hidden = i !== j));
+      }),
+  );
+  main.onclick = () => {
+    dialog
+      .querySelector("#zoom")!
+      .replaceChildren(
+        main.querySelector("div:not([hidden])")!.cloneNode(true),
+      );
+    dialog.showModal();
+  };
+  dialog.querySelector("button")!.onclick = () => dialog.close();
+</script>
+<style>
+  #large {
+    width: 100%;
+    cursor: zoom-in;
+  }
+  #thumbs {
+    display: flex;
+    gap: 14px;
+  }
+  #thumbs button {
+    width: 92px;
+    border: 2px solid transparent;
+  }
+  #thumbs [aria-pressed="true"] {
+    border-color: #104795;
+  }
+  #thumbs .frame {
+    margin: 0;
+  }
+
+  dialog {
+    padding: 0;
+    border: none;
+    overflow: visible;
+    background: none;
+  }
+  dialog::backdrop {
+    background: #031126dc;
+  }
+  dialog button {
+    position: absolute;
+    color: white;
+    font-size: 42px;
+    width: 50px;
+    line-height: 50px;
+  }
+  .close {
+    right: -54px;
+    top: -15px;
+  }
+  .prev {
+    left: -60px;
+    top: 45%;
+  }
+  .next {
+    right: -60px;
+    top: 45%;
+  }
+  #zoom {
+    width: min(75vw, 92vh);
+  }
+  #zoom .frame {
+    margin: 0;
+  }
+</style>

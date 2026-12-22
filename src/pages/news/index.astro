@@ -1,0 +1,34 @@
+---
+import Site from "../../layouts/Site.astro";
+import Banner from "../../components/shared/Banner.astro";
+import { news } from "../../data/news";
+---
+
+<Site title="新闻中心">
+  <Banner title="新闻中心" kind="news" />
+  <section class="wrap">
+    {news.length === 0 && <p>暂无新闻</p>}
+    {news.map((item) => (
+      <a href={"/news/" + item.slug + "/"}>
+        {item.title}
+        <time>{item.date}</time>
+      </a>
+    ))}
+  </section>
+</Site>
+<style>
+  a {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #dae2ed;
+    padding: 22px 0;
+  }
+  a:hover {
+    color: var(--orange);
+  }
+  p {
+    text-align: center;
+    color: #54677a;
+    padding: 64px;
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+  kind?: string;
+}
+const { title, kind } = Astro.props;
+---
+
+<div class:list={["banner", kind]}>
+  <h1>{title}</h1>
+</div>
+<style>
+  .banner {
+    display: flex;
+    align-items: center;
+    height: clamp(176px, 15vw, 245px);
+    background: #091f3c;
+    color: white;
+    position: relative;
+    padding: 0 var(--gutter);
+  }
+  .banner::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 28%;
+    background:
+      linear-gradient(90deg, rgba(9, 31, 60, 0.84), transparent 56%),
+      url(/images/third.png) right 15%/201% auto;
+  }
+  .company::after {
+    background-position:
+      0 0,
+      left 19%;
+  }
+  .news::after {
+    background-position:
+      0 0,
+      left 85%;
+  }
+
+  h1 {
+    position: relative;
+    z-index: 1;
+  }
+</style>

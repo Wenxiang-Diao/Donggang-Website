@@ -1,0 +1,51 @@
+---
+import { featured } from "../../data/home.json";
+import { products } from "../../data/catalog";
+import Photo from "../products/Photo.astro";
+const entries = featured.map((id) => {
+  const p = products.find((item) => item.id === id);
+  if (!p) throw Error("首页推荐产品不存在 " + id);
+  return p;
+});
+---
+
+<section class="reveal wrap">
+  <div>
+    <h2>产品中心</h2>
+    <a class="action" href="/products/">
+      查看全部产品
+    </a>
+  </div>
+  <article>
+    {entries.map((p) => (
+      <a href={"/products/" + p.id + "/"}>
+        <Photo image={p.images[0]} name={p.name} />
+        <h3>{p.name}</h3>
+      </a>
+    ))}
+  </article>
+</section>
+<style>
+  div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2vw 0;
+  }
+  h2 {
+    font-size: 3vw;
+  }
+  article {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2vw;
+    text-align: center;
+  }
+  h3 {
+    margin-top: 16px;
+    font-size: 1.6vw;
+  }
+  article a:hover {
+    color: var(--orange);
+  }
+</style>

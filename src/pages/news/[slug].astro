@@ -1,0 +1,29 @@
+---
+import Site from "../../layouts/Site.astro";
+import { news } from "../../data/news";
+export function getStaticPaths() {
+  return news.map((item) => ({ params: { slug: item.slug }, props: item }));
+}
+const { title, date, Content } = Astro.props;
+---
+
+<Site title={title}>
+  <article class="wrap">
+    <a href="/news/">← 返回新闻中心</a>
+    <h1>{title}</h1>
+    <time>{date}</time>
+    <Content />
+  </article>
+</Site>
+<style>
+  article {
+    max-width: calc(900px + var(--gutter) * 2);
+    margin: auto;
+  }
+  h1 {
+    margin-top: 36px;
+  }
+  article :global(img) {
+    max-width: 100%;
+  }
+</style>

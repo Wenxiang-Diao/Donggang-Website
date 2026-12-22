@@ -1,0 +1,40 @@
+---
+import Site from "../layouts/Site.astro";
+import Banner from "../components/shared/Banner.astro";
+import Intro from "../components/about/Intro.astro";
+import Factory from "../components/about/Factory.astro";
+import Quality from "../components/about/Quality.astro";
+import Strength from "../components/about/Strength.astro";
+---
+
+<Site title="关于东港">
+  <Banner title="关于东港" kind="company" />
+  <nav class="tabs">
+    <a href="#about">走进东港</a>
+    <a href="#factory">制造实力</a>
+    <a href="#quality">品质管理</a>
+    <a href="#strength">核心优势</a>
+  </nav>
+  <Intro />
+  <Factory />
+  <Quality />
+  <Strength />
+</Site>
+<style>
+  .tabs {
+    display: flex;
+  }
+  .tabs {
+    justify-content: space-evenly;
+    box-shadow: 0 4px 14px #122c4a15;
+  }
+  .tabs a {
+    padding: 22px 25px;
+    font-weight: bold;
+    font-size: 21px;
+  }
+  .tabs a:hover,
+  .tabs [aria-current] {
+    box-shadow: inset 0 -4px #c85400;
+  }
+</style>

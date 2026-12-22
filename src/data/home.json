@@ -1,0 +1,26 @@
+{
+  "slides": [
+    {
+      "title": "专注叶片制造三十余年",
+      "text": "旋转式气动工具、真空泵及气动马达用叶片",
+      "href": "/products/",
+      "image": "/images/first.png",
+      "kind": "rotor"
+    },
+    {
+      "title": "精密加工，专注叶片",
+      "text": "数控加工设备与精密磨床，支持来图加工",
+      "href": "/about/#factory",
+      "image": "/images/first.png",
+      "kind": "equipment"
+    },
+    {
+      "title": "走进东港",
+      "text": "烟台市东港气动机械有限公司",
+      "href": "/about/",
+      "image": "/images/first.png",
+      "kind": "factory"
+    }
+  ],
+  "featured": ["tools", "pump", "motor"]
+}

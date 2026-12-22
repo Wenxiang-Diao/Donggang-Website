@@ -1,0 +1,41 @@
+---
+import { products } from "../../data/catalog";
+import Photo from "./Photo.astro";
+---
+
+<div id="items">
+  {products.map((p) => (
+    <a
+      href={"/products/" + p.id + "/"}
+      data-category={p.category}
+      data-name={p.name}
+    >
+      <Photo image={p.images[0]} name={p.name} />
+      {p.name}
+    </a>
+  ))}
+</div>
+<style>
+  #items {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+  #items a {
+    display: block;
+    text-align: center;
+    font-size: clamp(14px, 1.14vw, 18px);
+    font-weight: 600;
+  }
+  #items a:hover {
+    color: #b04800;
+  }
+
+  a {
+    display: grid;
+    overflow-wrap: anywhere;
+  }
+  a :global(.frame) {
+    margin-bottom: 10px;
+  }
+</style>
