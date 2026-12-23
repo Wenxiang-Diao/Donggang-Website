@@ -58,3 +58,9 @@ date: "2026-01-01"
 - 分类后按名称搜索，点图进入详情，按 Esc 关闭大图，再返回列表确认筛选条件。
 - 修改公开电话后检查联系页、页脚及快捷工具。检查新闻列表和全文。
 - 通过 Git 提交记录追踪修改。恢复某次已提交的修改可用 `git revert 提交编号`，检查构建后再推送。推送源码与正式部署分开进行。
+
+## 首页企业资料和示意地图
+
+编辑 src/data/home.json 中的 company。years 表示成立年数，area 使用平方米，precision 使用毫米。未确认的数据保留 null，页面显示横线。regions 填写省级地区简称，地图与数量同步更新。
+
+地图组件在 src/components/home/SalesMap.astro。src/data/provinces.json 由 [DataV 省级边界数据](https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json) 投影生成，保留首都标记和省界，供本地设计预览。上线前核实地图使用条件及最终底图。

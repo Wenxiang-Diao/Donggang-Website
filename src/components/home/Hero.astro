@@ -7,14 +7,17 @@ import { slides } from "../../data/home.json";
     const Heading = i === 0 ? "h1" : "h2";
     return (
       <a class:list={["slide", kind]} href={href} inert={i !== 0}>
-        <div
-          class="visual"
-          style={{ backgroundImage: "url(" + image + ")" }}
-        ></div>
-        <div class="caption">
-          <Heading>{title}</Heading>
-          <p>{text}</p>
+        <div class="scene">
+          <div
+            class="visual"
+            style={{ backgroundImage: "url(" + image + ")" }}
+          ></div>
+          <div class="caption">
+            <Heading>{title}</Heading>
+            <p>{text}</p>
+          </div>
         </div>
+        <span class="zoom-zone" aria-hidden="true"></span>
       </a>
     );
   })}
@@ -56,14 +59,23 @@ import { slides } from "../../data/home.json";
 <style>
   .hero {
     position: relative;
-    height: 43vw;
+    height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height));
+    container-type: size;
     overflow: hidden;
     background: #edf1f6;
   }
+  .scene,
   .slide,
   .visual {
     position: absolute;
     inset: 0;
+  }
+  /* A stationary hover target keeps the edges and controls outside the zoom. */
+  .zoom-zone {
+    position: absolute;
+    inset: 5% max(4%, 56px) 16% 5.5%;
+    cursor: pointer;
   }
   .slide[inert] {
     opacity: 0;
@@ -71,40 +83,40 @@ import { slides } from "../../data/home.json";
   }
   @media (prefers-reduced-motion: no-preference) {
     .slide {
-      transition:
-        opacity 0.8s,
-        transform 0.7s;
+      transition: opacity 0.8s;
     }
-    .hero:hover .slide {
+    .scene {
+      transition: transform 0.7s;
+    }
+    .slide:has(.zoom-zone:hover) .scene {
       transform: scale(1.025);
     }
   }
   .visual {
     background-repeat: no-repeat;
   }
+  /* The top half of the square preview sheet holds the first slide. */
   .rotor .visual {
-    /* Keep the complete rotor in view while extending the neutral left edge. */
-    background-position: right -1vw;
-    background-size: 90vw auto;
+    background-size: auto 209%;
+    background-position: right min(0px, 52vw - 100cqh) top -2cqh;
+    mask-image: linear-gradient(
+      to right,
+      transparent max(0%, 100% - 208cqh),
+      black max(40%, 100% - 140cqh)
+    );
   }
-  .rotor .visual::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 22%;
-    background: inherit;
-    background-position: left -1vw;
-    mask-image: linear-gradient(to right, black 48%, transparent);
+  .rotor {
+    background: linear-gradient(155deg, #b7b9bf, #e0e1e5 58%, #b3b5bb);
   }
   .equipment .visual,
   .factory .visual {
     left: 38%;
-    background-size: 201% auto;
-    background-position: left 85%;
+    background-size: max(201%, 216cqh) auto;
+    background-position: left min(85%, -63cqw, -110cqh);
     mask-image: linear-gradient(90deg, transparent, black 40%);
   }
   .factory .visual {
-    background-position: right 85%;
+    background-position-x: right;
   }
   .caption {
     position: relative;

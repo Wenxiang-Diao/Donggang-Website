@@ -1,0 +1,49 @@
+---
+import map from "../../data/provinces.json";
+interface Props {
+  regions: string[];
+}
+const { regions } = Astro.props;
+const selected = new Set(regions);
+for (const region of selected) {
+  if (!map.paths.some((p) => p.name === region))
+    throw Error("未知地区 " + region);
+}
+---
+
+<svg
+  role="img"
+  aria-label={"销售地区示意图，红星标注北京，高亮" + regions.join("、")}
+  viewBox={map.viewBox}
+>
+  {map.paths.map(({ name, d }) => (
+    <path
+      data-region={name}
+      class:list={{ active: selected.has(name) }}
+      d={d}
+    />
+  ))}
+  <polygon
+    transform={"translate(" + map.capital.join(" ") + ")"}
+    points="0,-6 1.5,-1.9 5.8,-1.9 2.4,0.8 3.6,5 0,2.5 -3.6,5 -2.4,0.8 -5.8,-1.9 -1.5,-1.9"
+    fill="#ff393c"
+  />
+</svg>
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  path {
+    fill: #12365b;
+    stroke: #52789b;
+    stroke-width: 0.9;
+    stroke-linejoin: round;
+  }
+  path.active {
+    fill: #41b9f6;
+    stroke: #185682;
+    stroke-width: 1.1;
+  }
+</style>

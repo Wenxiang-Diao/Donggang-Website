@@ -22,5 +22,12 @@
       "kind": "factory"
     }
   ],
-  "featured": ["tools", "pump", "motor"]
+  "featured": ["tools", "pump", "motor"],
+  "company": {
+    "intro": "东港专注叶片制造三十余年，产品应用于旋转式气动工具、真空泵和气动马达。公司配备数控加工设备和精密磨床，支持按图定制与批量生产。",
+    "years": "30+",
+    "regions": ["山东", "浙江", "江苏", "安徽", "广东", "福建", "台湾"],
+    "area": null,
+    "precision": null
+  }
 }
