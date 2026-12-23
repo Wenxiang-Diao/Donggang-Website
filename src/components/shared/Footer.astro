@@ -5,12 +5,17 @@ import c from "../../data/contact.json";
 <footer>
   <div>
     <img src="/images/logo.svg" alt="" />
-    {c.name}
+    <span>
+      {c.name}
+      <small>
+        Copyright © {new Date().getFullYear()} {c.name}
+      </small>
+    </span>
   </div>
   <address>
     联系人　{c.person || "待填写"}
     <br />
-    电话　{c.phone || "待填写"}
+    电话　<a href={"tel:" + c.phone}>{c.phone}</a>
     <br />
     地址　{c.address || "待填写"}
   </address>
@@ -36,6 +41,13 @@ import c from "../../data/contact.json";
     gap: 14px;
     color: #103e84;
     font-size: 18px;
+  }
+  small {
+    display: block;
+    font-size: 12px;
+    color: #526780;
+    font-weight: 400;
+    margin-top: 6px;
   }
   footer img {
     width: 60px;

@@ -1,6 +1,6 @@
 # 烟台市东港气动机械有限公司 · 中文电脑端官网
 
-Astro 静态网站，使用 TypeScript、组件内 CSS 和本地内容文件。当前为开发预览，图片为示意素材，新闻为空，地图及留言接收尚未接入。请勿在公开仓库中写入未公开资料或服务密钥。
+Astro 静态网站，使用 TypeScript、组件内 CSS 和本地内容文件。当前为开发预览，图片为示意素材，新闻为空，联系页提供道路地址搜索，留言接收尚未接入。请勿在公开仓库中写入未公开资料或服务密钥。
 
 ## 本地运行
 
@@ -21,7 +21,7 @@ npm run dev
 | 共用框架 | src/layouts/Site.astro |
 | 导航、页脚、快捷工具 | src/components/shared/ 和 src/data/navigation.ts |
 | 全站样式 | src/styles/theme.css |
-| 首页轮播、推荐产品标识 | src/data/home.json |
+| 首页轮播、企业简介 | src/data/home.json |
 | 企业介绍与核心优势 | src/components/about/ |
 | 单款产品 | src/data/products/ 下的 JSON |
 | 分类名称与字段校验 | src/data/catalog.ts |
@@ -32,13 +32,13 @@ npm run dev
 
 ### 添加产品
 
-复制一份现有 JSON，设置唯一且长期不变的 id，例如 `pump-02`。order 越小越靠前。category 可选 tools、pump、motor。将成品图放入 public/images/products/，将 images 改为以下格式。crop 仅用于现有拼版示意图，正式照片请去掉这个字段。
+复制一份现有 JSON，设置唯一且长期不变的 id，例如 `pump-02`。order 越小越靠前。category 取自 src/data/categories.json 中的 items 键。tools 保留原有链接，现用于气动风炮。分类和排序在该文件统一维护。将成品图放入 public/images/products/，将 images 改为以下格式。crop 仅用于现有拼版示意图，正式照片请去掉这个字段。
 
 ```json
 [{"src":"/images/products/pump-02.jpg"}]
 ```
 
-多图时按顺序追加图片对象。第一张用于列表和首页推荐。若删除首页推荐产品，需同步调整 home.json 的 featured。检查产品列表、详情和首页推荐三处。
+多图时按顺序追加图片对象。第一张用于列表。首页按设备分类链接至产品中心，没有产品资料的分类显示咨询入口。
 
 ### 发布新闻
 
@@ -63,4 +63,4 @@ date: "2026-01-01"
 
 编辑 src/data/home.json 中的 company。years 表示成立年数，area 使用平方米，precision 使用毫米。未确认的数据保留 null，页面显示横线。regions 填写省级地区简称，地图与数量同步更新。
 
-地图组件在 src/components/home/SalesMap.astro。src/data/provinces.json 由 [DataV 省级边界数据](https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json) 投影生成，保留首都标记和省界，供本地设计预览。上线前核实地图使用条件及最终底图。
+地图组件在 src/components/home/SalesMap.astro。src/data/provinces.json 由 [DataV 省级边界数据](https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json) 投影生成，日本轮廓采用 [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) 数据，保留北京标记和省界，供本地设计预览。上线前核实地图使用条件及最终底图。

@@ -1,55 +1,74 @@
 ---
-import { featured } from "../../data/home.json";
-import { products } from "../../data/catalog";
-import Photo from "../products/Photo.astro";
-const entries = featured.map((id) => {
-  const p = products.find((item) => item.id === id);
-  if (!p) throw Error("首页推荐产品不存在 " + id);
-  return p;
-});
+import { groups } from "../../data/catalog";
 ---
 
-<section class="reveal wrap">
+<section class="reveal">
+  <div class="picture" role="img" aria-label="叶片产品示意图"></div>
   <div>
-    <h2>产品中心</h2>
-    <a class="action" href="/products/">
-      查看全部产品
-    </a>
-  </div>
-  <article>
-    {entries.map((p) => (
-      <a href={"/products/" + p.id + "/"}>
-        <Photo image={p.images[0]} name={p.name} />
-        <h3>{p.name}</h3>
+    <header>
+      <h2>产品中心</h2>
+      <a class="action" href="/products/">
+        查看全部产品
       </a>
+    </header>
+    {groups.map((group) => (
+      <article>
+        <h3>{group.title}</h3>
+        <nav aria-label={group.title}>
+          {Object.entries(group.items).map(([key, name]) => (
+            <a href={"/products/?category=" + key}>{name}</a>
+          ))}
+        </nav>
+      </article>
     ))}
-  </article>
+  </div>
 </section>
 <style>
   section {
-    padding: 56px var(--page-edge) 64px;
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    align-items: center;
+    gap: 5%;
+    padding: 64px var(--page-edge);
   }
-  div {
+  .picture {
+    background: url(/images/second.png) left 94%/201% auto no-repeat;
+    aspect-ratio: 1.26;
+  }
+  header,
+  nav {
     display: flex;
     align-items: center;
+  }
+  header {
     justify-content: space-between;
-    margin: 0 0 28px;
+    margin-bottom: 22px;
   }
   h2 {
     font-size: clamp(28px, 2.1vw, 32px);
   }
   article {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-    text-align: center;
+    border-top: 1px solid #dbe4ee;
+    padding: 15px 0 13px;
   }
   h3 {
-    margin-top: 16px;
     font-size: 18px;
-    font-weight: 500;
+    color: var(--blue);
+    margin-bottom: 5px;
   }
-  article a:hover {
+  nav {
+    flex-wrap: wrap;
+    gap: 4px clamp(18px, 2.1vw, 36px);
+  }
+  nav a {
+    font-size: 16px;
+    color: #38526c;
+    line-height: 2;
+  }
+  nav a:hover,
+  nav a:focus-visible {
     color: var(--orange);
+    text-decoration: underline;
+    text-underline-offset: 5px;
   }
 </style>

@@ -6,8 +6,9 @@ import QuickTools from "../components/shared/QuickTools.astro";
 import company from "../data/contact.json";
 interface Props {
   title: string;
+  showFooter?: boolean;
 }
-const { title } = Astro.props;
+const { title, showFooter = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -23,7 +24,7 @@ const { title } = Astro.props;
     <main>
       <slot />
     </main>
-    <Footer />
+    {showFooter && <Footer />}
     <QuickTools />
     <script>
       const observer = new IntersectionObserver((entries) => {

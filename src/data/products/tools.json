@@ -2,7 +2,7 @@
   "id": "tools",
   "category": "tools",
   "order": 0,
-  "name": "旋转式气动工具叶片",
+  "name": "气动风炮叶片",
   "use": "用于风扳、风炮等旋转式气动工具的气动驱动部件。",
   "images": [
     {

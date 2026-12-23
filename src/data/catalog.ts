@@ -1,10 +1,15 @@
 import { z } from "astro/zod";
 import { existsSync } from "node:fs";
-export const categories = {
-  tools: "旋转式气动工具",
-  pump: "真空泵",
-  motor: "气动马达",
-};
+import groups from "./categories.json";
+export { groups };
+export const categories: Record<string, string> = Object.fromEntries(
+  groups.flatMap((g) => Object.entries(g.items)),
+);
+if (
+  Object.keys(categories).length !==
+  groups.reduce((n, g) => n + Object.keys(g.items).length, 0)
+)
+  throw Error("产品分类标识重复");
 const photo = z.object({
   src: z
     .string()
@@ -15,7 +20,9 @@ const photo = z.object({
 const product = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
-    category: z.enum(["tools", "pump", "motor"]),
+    category: z
+      .string()
+      .refine((key) => Object.hasOwn(categories, key), "未知产品分类"),
     name: z.string().trim().min(1),
     use: z.string().trim().min(1),
     images: z.array(photo).min(1),

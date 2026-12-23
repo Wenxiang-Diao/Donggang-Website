@@ -1,9 +1,50 @@
-<div>企业位置地图待补充</div>
+---
+import c from "../../data/contact.json";
+const search =
+  "https://uri.amap.com/search?keyword=" +
+  encodeURIComponent(c.address) +
+  "&city=" +
+  encodeURIComponent("烟台市");
+---
+
+<aside>
+  <svg
+    viewBox="0 0 24 24"
+    width="36"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    aria-hidden="true"
+  >
+    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+  <h3>到访东港</h3>
+  <p>{c.address}</p>
+  <a href={search} target="_blank" rel="noopener">
+    在高德地图中搜索 ↗
+  </a>
+</aside>
 <style>
-  div {
-    display: grid;
-    place-items: center;
-    background: #eef4fa;
-    color: #486281;
+  aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #eff5fb;
+    color: var(--blue);
+    gap: 14px;
+    text-align: center;
+    padding: 30px;
+  }
+  p {
+    margin: 0 0 8px;
+    color: #394e66;
+    font-size: 16px;
+  }
+  a {
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: 1px solid;
   }
 </style>

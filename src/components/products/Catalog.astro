@@ -1,5 +1,5 @@
 ---
-import { categories, products } from "../../data/catalog";
+import { categories, groups } from "../../data/catalog";
 import ProductGrid from "./ProductGrid.astro";
 ---
 
@@ -7,19 +7,19 @@ import ProductGrid from "./ProductGrid.astro";
   <aside class="categories">
     <h2>产品分类</h2>
     <div id="filters">
-      {Object.entries({ all: "全部产品", ...categories }).map(
-        ([key, label]) => (
-          <button data-key={key} aria-pressed={key === "all"}>
-            {label}
-            <small>
-              {
-                products.filter((p) => key === "all" || p.category === key)
-                  .length
-              }
-            </small>
-          </button>
-        ),
-      )}
+      <button data-key="all" aria-pressed="true">
+        全部产品
+      </button>
+      {groups.map(({ title, items }) => (
+        <section>
+          <h3>{title}</h3>
+          {Object.entries(items).map(([key, name]) => (
+            <button data-key={key} aria-pressed="false">
+              {name}
+            </button>
+          ))}
+        </section>
+      ))}
     </div>
   </aside>
   <div>
@@ -29,14 +29,28 @@ import ProductGrid from "./ProductGrid.astro";
         <input
           type="search"
           name="q"
-          placeholder="请输入产品名称"
-          aria-label="产品名称"
+          placeholder="输入产品名称或设备类别"
+          aria-label="产品名称或设备类别"
         />
         <button>搜索</button>
       </form>
     </div>
     <p id="summary" role="status"></p>
     <ProductGrid />
+    <div id="pending" hidden>
+      <h3></h3>
+      <p>
+        该类别的产品图片正在整理中。如需确认设备配套或来图加工需求，请联系我们。
+      </p>
+      <a class="action" href="/contact/#phone">
+        联系东港
+      </a>
+    </div>
+    <nav id="matches" aria-label="匹配的分类" hidden>
+      {Object.entries(categories).map(([key, name]) => (
+        <a href={"?category=" + key}>{name}</a>
+      ))}
+    </nav>
     <button class="reset" hidden>
       清除筛选
     </button>
@@ -50,6 +64,9 @@ import ProductGrid from "./ProductGrid.astro";
     ...root.querySelectorAll<HTMLAnchorElement>("[data-category]"),
   ];
   const reset = root.querySelector<HTMLButtonElement>(".reset")!;
+  const pending = root.querySelector<HTMLElement>("#pending")!;
+  const matches = root.querySelector<HTMLElement>("#matches")!;
+  const title = root.querySelector(".heading h2")!;
   function render() {
     const params = new URLSearchParams(location.search);
     const category =
@@ -60,6 +77,14 @@ import ProductGrid from "./ProductGrid.astro";
     buttons.forEach((b) =>
       b.setAttribute("aria-pressed", String(b.dataset.key === category)),
     );
+    const label = buttons
+      .find((b) => b.dataset.key === category)!
+      .textContent!.trim();
+    title.textContent = category === "all" ? "产品展示" : label;
+    const noData =
+      category !== "all" && !cards.some((c) => c.dataset.category === category);
+    pending.hidden = !noData;
+    pending.querySelector("h3")!.textContent = label + "叶片";
     let count = 0;
     for (const card of cards) {
       card.hidden =
@@ -68,9 +93,20 @@ import ProductGrid from "./ProductGrid.astro";
       if (!card.hidden) count++;
       card.search = params.toString();
     }
+    for (const link of matches.querySelectorAll("a")) {
+      const device = term.replace(/叶片$/, "");
+      link.hidden = !device || !link.textContent!.includes(device);
+    }
+    matches.hidden =
+      category !== "all" ||
+      count > 0 ||
+      !matches.querySelector("a:not([hidden])");
+    root.querySelector<HTMLElement>("#summary")!.hidden = noData;
     root.querySelector("#summary")!.textContent = count
       ? "共 " + count + " 款产品 · 图片为示意图"
-      : "未找到匹配的产品，请更换名称或分类。";
+      : !matches.hidden
+        ? "请选择匹配的设备分类"
+        : "未找到匹配的产品，请更换名称或分类。";
     reset.hidden = !term && category === "all";
   }
   function filter(key?: string) {
@@ -84,9 +120,16 @@ import ProductGrid from "./ProductGrid.astro";
     );
     render();
   }
-  buttons.forEach((b) => (b.onclick = () => filter(b.dataset.key)));
+  buttons.forEach(
+    (b) =>
+      (b.onclick = () => {
+        input.value = "";
+        filter(b.dataset.key);
+      }),
+  );
   root.querySelector("form")!.onsubmit = (e) => {
     e.preventDefault();
+    if (!pending.hidden) return filter("all");
     filter(
       buttons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset
         .key,
@@ -121,14 +164,31 @@ import ProductGrid from "./ProductGrid.astro";
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    padding: 17px 16px;
+    padding: 8px 22px;
     border-bottom: 1px solid #dae2ed;
     background: #f5f8fc;
-    font-size: clamp(15px, 1.18vw, 19px);
+    font-size: 16px;
   }
-  #filters small {
-    color: #536983;
-    font-size: 15px;
+  #filters h3 {
+    font-size: 14px;
+    padding: 9px 16px;
+    background: #e5edf7;
+    color: #465d77;
+  }
+  #pending {
+    margin: 22px 0;
+    padding: 36px;
+    background: #f3f7fb;
+  }
+  #pending p {
+    font-size: 16px;
+    margin: 14px 0 24px;
+  }
+  #matches a {
+    display: inline-block;
+    color: var(--blue);
+    margin-right: 18px;
+    text-decoration: underline;
   }
   #filters button:hover,
   #filters [aria-pressed="true"] {

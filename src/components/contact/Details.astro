@@ -2,8 +2,7 @@
 import c from "../../data/contact.json";
 const fields = [
   ["person", "联系人", c.person],
-  ["phone", "固定电话", c.phone],
-  ["mobile", "业务电话", c.mobile],
+  ["phone", "联系电话", c.phone],
   ["email", "企业邮箱", c.email],
   ["address", "公司地址", c.address],
   ["hours", "工作时间", c.hours],
@@ -16,7 +15,15 @@ const fields = [
     {fields.map(([id, label, value]) => (
       <div id={id}>
         <dt>{label}</dt>
-        <dd>{value || "待填写"}</dd>
+        <dd>
+          {id === "phone" ? (
+            <a href={"tel:" + value}>{value}</a>
+          ) : id === "email" ? (
+            <a href={"mailto:" + value}>{value}</a>
+          ) : (
+            value
+          )}
+        </dd>
       </div>
     ))}
   </dl>
@@ -33,6 +40,9 @@ const fields = [
   }
   dd {
     margin: 0;
+  }
+  a:hover {
+    text-decoration: underline;
   }
   :target {
     background: #edf5ff;
