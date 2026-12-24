@@ -27,18 +27,40 @@ const { title, showFooter = true } = Astro.props;
     {showFooter && <Footer />}
     <QuickTools />
     <script>
-      const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) {
-            entry.target.classList.remove("waiting");
-            observer.unobserve(entry.target);
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const header = document.querySelector("header")!;
+      let lastY = scrollY;
+      let offset = 24;
+      if (document.querySelector("[data-repeat-reveal]")) {
+        window.addEventListener("scroll", () => {
+          if (scrollY !== lastY) offset = scrollY < lastY ? -24 : 24;
+          lastY = scrollY;
+        }, { passive: true });
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const el = entry.target;
+            if (!el.closest("[data-repeat-reveal]")) observer.unobserve(el);
+            if (reduced.matches) continue;
+            el.animate(
+              [
+                { opacity: 0, transform: "translateY(" + offset + "px)" },
+                { opacity: 1, transform: "translateY(0)" },
+              ],
+              { duration: 550, easing: "ease-out" },
+            );
           }
-      });
+        },
+        { rootMargin: "-" + header.offsetHeight + "px 0px 0px" },
+      );
       document.querySelectorAll(".reveal").forEach((el) => {
-        if (el.getBoundingClientRect().top > innerHeight) {
-          el.classList.add("waiting");
+        if (
+          el.closest("[data-repeat-reveal]") ||
+          el.getBoundingClientRect().top >= innerHeight
+        )
           observer.observe(el);
-        }
       });
     </script>
   </body>

@@ -74,12 +74,12 @@ const facts = [
     padding: 32px 0;
   }
   h2 {
-    font-size: clamp(24px, 2.1vw, 32px);
+    font-size: var(--type-section);
     line-height: 1.45;
   }
   p {
     max-width: 34em;
-    font-size: 16px;
+    font-size: var(--type-body);
     line-height: 2;
     margin: 18px 0 26px;
     color: #d3e1f1;
@@ -117,7 +117,7 @@ const facts = [
   dd {
     margin: 0;
     font:
-      600 clamp(28px, 2.4vw, 38px)/1.2 Arial,
+      600 var(--type-number)/1.2 Arial,
       sans-serif;
   }
   small {

@@ -1,0 +1,61 @@
+---
+import { devices } from "../../data/catalog";
+---
+
+<nav aria-label="按设备浏览叶片" class="device-grid">
+  {devices.map((device) => (
+    <a href={"/products/?category=" + device.id}>
+      <span>
+        <img
+          src={device.image}
+          alt=""
+          width="200"
+          height="140"
+          loading="lazy"
+        />
+      </span>
+      {device.name}
+    </a>
+  ))}
+</nav>
+<style>
+  .device-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 26px 18px;
+  }
+  a {
+    display: grid;
+    gap: 10px;
+    text-align: center;
+    color: var(--blue);
+    font-size: var(--type-body);
+    font-weight: 500;
+  }
+  span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.5;
+    background: linear-gradient(145deg, #f6f9fc, #e8eff6);
+    overflow: hidden;
+  }
+  img {
+    width: 74%;
+    height: 100%;
+    object-fit: contain;
+  }
+  a:is(:hover, :focus-visible) {
+    color: var(--orange);
+  }
+  a:is(:hover, :focus-visible) span {
+    background: #e1edf9;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    img {
+      transition: transform 0.24s ease;
+    }
+    a:hover img {
+      transform: scale(1.06);
+    }
+  }
+</style>

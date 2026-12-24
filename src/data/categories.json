@@ -1,27 +1,52 @@
 [
   {
-    "title": "研磨工具",
-    "items": {
-      "angle": "气动角磨机",
-      "grinder": "打磨机",
-      "pen": "风磨笔",
-      "wheel": "风砂轮"
-    }
+    "id": "angle",
+    "name": "气动角磨机",
+    "image": "/images/categories/angle.svg"
   },
   {
-    "title": "紧固工具",
-    "items": {
-      "tools": "气动风炮",
-      "pulse": "油压脉冲",
-      "driver": "风批"
-    }
+    "id": "grinder",
+    "name": "打磨机",
+    "image": "/images/categories/grinder.svg"
   },
   {
-    "title": "马达与真空泵",
-    "items": {
-      "motor": "气动马达",
-      "mining": "矿山马达",
-      "pump": "真空泵"
-    }
+    "id": "pen",
+    "name": "风磨笔",
+    "image": "/images/categories/pen.svg"
+  },
+  {
+    "id": "wheel",
+    "name": "风砂轮",
+    "image": "/images/categories/wheel.svg"
+  },
+  {
+    "id": "tools",
+    "name": "气动风炮",
+    "image": "/images/categories/tools.svg"
+  },
+  {
+    "id": "pulse",
+    "name": "油压脉冲",
+    "image": "/images/categories/pulse.svg"
+  },
+  {
+    "id": "driver",
+    "name": "风批",
+    "image": "/images/categories/driver.svg"
+  },
+  {
+    "id": "motor",
+    "name": "气动马达",
+    "image": "/images/categories/motor.svg"
+  },
+  {
+    "id": "mining",
+    "name": "矿山马达",
+    "image": "/images/categories/mining.svg"
+  },
+  {
+    "id": "pump",
+    "name": "真空泵",
+    "image": "/images/categories/pump.svg"
   }
 ]

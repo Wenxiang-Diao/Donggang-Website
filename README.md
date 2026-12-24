@@ -32,7 +32,7 @@ npm run dev
 
 ### 添加产品
 
-复制一份现有 JSON，设置唯一且长期不变的 id，例如 `pump-02`。order 越小越靠前。category 取自 src/data/categories.json 中的 items 键。tools 保留原有链接，现用于气动风炮。分类和排序在该文件统一维护。将成品图放入 public/images/products/，将 images 改为以下格式。crop 仅用于现有拼版示意图，正式照片请去掉这个字段。
+复制一份现有 JSON，设置唯一且长期不变的 id，例如 `pump-02`。order 越小越靠前。category 取自 src/data/categories.json 中的 id 字段。tools 保留原有链接，现用于气动风炮。分类名称、图片地址和顺序在该文件统一维护。默认图是 public/images/categories 中的设备示意图，可在 image 字段换为实拍图地址。将成品图放入 public/images/products/，将 images 改为以下格式。crop 仅用于现有拼版示意图，正式照片请去掉这个字段。
 
 ```json
 [{"src":"/images/products/pump-02.jpg"}]

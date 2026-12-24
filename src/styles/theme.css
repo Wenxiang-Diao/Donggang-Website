@@ -6,6 +6,11 @@
 }
 html {
   --header-height: 82px;
+  --type-body: 16px;
+  --type-page: clamp(32px, 2.85vw, 46px);
+  --type-section: clamp(28px, 2.1vw, 32px);
+  --type-label: 18px;
+  --type-number: clamp(28px, 2.4vw, 38px);
   --page-edge: max(6.36vw, (100vw - 1320px) / 2);
   scroll-padding-top: var(--header-height);
 }
@@ -14,12 +19,12 @@ body {
   min-width: 980px;
   color: #102e54;
   font:
-    18px/1.6 "Microsoft YaHei",
+    var(--type-body)/1.6 "Microsoft YaHei",
     sans-serif;
 }
 main {
   min-height: calc(100vh - var(--header-height));
-  --gutter: max(6.36vw, (100vw - 1440px)/2);
+  --gutter: var(--page-edge);
 }
 h1,
 h2,
@@ -27,10 +32,15 @@ h3 {
   margin: 0;
 }
 h1 {
-  font-size: 46px;
+  font-size: var(--type-page);
+  line-height: 1.35;
 }
 h2 {
-  font-size: 29px;
+  font-size: var(--type-section);
+  line-height: 1.45;
+}
+h3 {
+  font-size: var(--type-label);
 }
 a {
   text-decoration: none;
@@ -61,7 +71,7 @@ button {
   background: var(--orange);
   color: white;
   border-radius: 4px;
-  font-size: 16px;
+  font-size: var(--type-body);
   line-height: 46px;
   padding: 0 24px;
   font-weight: bold;
@@ -71,15 +81,4 @@ button {
 }
 .wrap {
   padding: 46px var(--gutter) 80px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    transition:
-      opacity 0.55s,
-      transform 0.55s;
-  }
-  .waiting {
-    opacity: 0;
-    transform: translateY(24px);
-  }
 }

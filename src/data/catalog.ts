@@ -1,15 +1,16 @@
 import { z } from "astro/zod";
 import { existsSync } from "node:fs";
-import groups from "./categories.json";
-export { groups };
+import devices from "./categories.json";
+export { devices };
 export const categories: Record<string, string> = Object.fromEntries(
-  groups.flatMap((g) => Object.entries(g.items)),
+  devices.map((d) => [d.id, d.name]),
 );
-if (
-  Object.keys(categories).length !==
-  groups.reduce((n, g) => n + Object.keys(g.items).length, 0)
-)
+if (Object.keys(categories).length !== devices.length)
   throw Error("产品分类标识重复");
+for (const device of devices) {
+  if (!existsSync("public" + device.image))
+    throw Error("缺少分类图 " + device.name);
+}
 const photo = z.object({
   src: z
     .string()

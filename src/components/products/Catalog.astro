@@ -1,5 +1,6 @@
 ---
-import { categories, groups } from "../../data/catalog";
+import CategoryGrid from "./CategoryGrid.astro";
+import { categories } from "../../data/catalog";
 import ProductGrid from "./ProductGrid.astro";
 ---
 
@@ -7,18 +8,16 @@ import ProductGrid from "./ProductGrid.astro";
   <aside class="categories">
     <h2>产品分类</h2>
     <div id="filters">
-      <button data-key="all" aria-pressed="true">
+      <button data-key="browse" aria-pressed="true">
+        分类总览
+      </button>
+      <button data-key="all" aria-pressed="false">
         全部产品
       </button>
-      {groups.map(({ title, items }) => (
-        <section>
-          <h3>{title}</h3>
-          {Object.entries(items).map(([key, name]) => (
-            <button data-key={key} aria-pressed="false">
-              {name}
-            </button>
-          ))}
-        </section>
+      {Object.entries(categories).map(([key, name]) => (
+        <button data-key={key} aria-pressed="false">
+          {name}
+        </button>
       ))}
     </div>
   </aside>
@@ -36,6 +35,9 @@ import ProductGrid from "./ProductGrid.astro";
       </form>
     </div>
     <p id="summary" role="status"></p>
+    <div id="browse">
+      <CategoryGrid />
+    </div>
     <ProductGrid />
     <div id="pending" hidden>
       <h3></h3>
@@ -71,7 +73,7 @@ import ProductGrid from "./ProductGrid.astro";
     const params = new URLSearchParams(location.search);
     const category =
       buttons.find((b) => b.dataset.key === params.get("category"))?.dataset
-        .key || "all";
+        .key || (params.get("q") ? "all" : "browse");
     input.value = params.get("q") || "";
     const term = input.value.trim().toLowerCase();
     buttons.forEach((b) =>
@@ -81,8 +83,12 @@ import ProductGrid from "./ProductGrid.astro";
       .find((b) => b.dataset.key === category)!
       .textContent!.trim();
     title.textContent = category === "all" ? "产品展示" : label;
+    const browsing = category === "browse";
+    root.querySelector<HTMLElement>("#browse")!.hidden = !browsing;
     const noData =
-      category !== "all" && !cards.some((c) => c.dataset.category === category);
+      !browsing &&
+      category !== "all" &&
+      !cards.some((c) => c.dataset.category === category);
     pending.hidden = !noData;
     pending.querySelector("h3")!.textContent = label + "叶片";
     let count = 0;
@@ -101,17 +107,17 @@ import ProductGrid from "./ProductGrid.astro";
       category !== "all" ||
       count > 0 ||
       !matches.querySelector("a:not([hidden])");
-    root.querySelector<HTMLElement>("#summary")!.hidden = noData;
+    root.querySelector<HTMLElement>("#summary")!.hidden = browsing || noData;
     root.querySelector("#summary")!.textContent = count
       ? "共 " + count + " 款产品 · 图片为示意图"
       : !matches.hidden
         ? "请选择匹配的设备分类"
         : "未找到匹配的产品，请更换名称或分类。";
-    reset.hidden = !term && category === "all";
+    reset.hidden = !term && (browsing || category === "all");
   }
   function filter(key?: string) {
     const params = new URLSearchParams();
-    if (key && key !== "all") params.set("category", key);
+    if (key && key !== "browse") params.set("category", key);
     if (input.value.trim()) params.set("q", input.value.trim());
     history.replaceState(
       null,
@@ -129,7 +135,8 @@ import ProductGrid from "./ProductGrid.astro";
   );
   root.querySelector("form")!.onsubmit = (e) => {
     e.preventDefault();
-    if (!pending.hidden) return filter("all");
+    if (!pending.hidden || !root.querySelector<HTMLElement>("#browse")!.hidden)
+      return filter("all");
     filter(
       buttons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset
         .key,
@@ -156,7 +163,7 @@ import ProductGrid from "./ProductGrid.astro";
   .categories h2 {
     background: #103e79;
     color: white;
-    font-size: 23px;
+    font-size: var(--type-label);
     padding: 14px 20px;
   }
   #filters button {
@@ -167,13 +174,10 @@ import ProductGrid from "./ProductGrid.astro";
     padding: 8px 22px;
     border-bottom: 1px solid #dae2ed;
     background: #f5f8fc;
-    font-size: 16px;
+    font-size: var(--type-body);
   }
-  #filters h3 {
-    font-size: 14px;
-    padding: 9px 16px;
-    background: #e5edf7;
-    color: #465d77;
+  #browse {
+    margin-top: 24px;
   }
   #pending {
     margin: 22px 0;
@@ -181,7 +185,7 @@ import ProductGrid from "./ProductGrid.astro";
     background: #f3f7fb;
   }
   #pending p {
-    font-size: 16px;
+    font-size: var(--type-body);
     margin: 14px 0 24px;
   }
   #matches a {
@@ -218,7 +222,7 @@ import ProductGrid from "./ProductGrid.astro";
     height: 100%;
     min-width: 0;
     flex: 1;
-    font-size: 16px;
+    font-size: var(--type-body);
   }
   form button {
     background: #bb4c00;

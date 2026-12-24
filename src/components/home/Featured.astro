@@ -1,74 +1,21 @@
 ---
-import { groups } from "../../data/catalog";
+import CategoryGrid from "../products/CategoryGrid.astro";
 ---
 
-<section class="reveal">
-  <div class="picture" role="img" aria-label="叶片产品示意图"></div>
-  <div>
-    <header>
-      <h2>产品中心</h2>
-      <a class="action" href="/products/">
-        查看全部产品
-      </a>
-    </header>
-    {groups.map((group) => (
-      <article>
-        <h3>{group.title}</h3>
-        <nav aria-label={group.title}>
-          {Object.entries(group.items).map(([key, name]) => (
-            <a href={"/products/?category=" + key}>{name}</a>
-          ))}
-        </nav>
-      </article>
-    ))}
-  </div>
+<section class="reveal wrap">
+  <header>
+    <h2>产品中心</h2>
+    <a class="action" href="/products/?category=all">
+      查看全部产品
+    </a>
+  </header>
+  <CategoryGrid />
 </section>
 <style>
-  section {
-    display: grid;
-    grid-template-columns: 36% 1fr;
-    align-items: center;
-    gap: 5%;
-    padding: 64px var(--page-edge);
-  }
-  .picture {
-    background: url(/images/second.png) left 94%/201% auto no-repeat;
-    aspect-ratio: 1.26;
-  }
-  header,
-  nav {
+  header {
     display: flex;
     align-items: center;
-  }
-  header {
     justify-content: space-between;
-    margin-bottom: 22px;
-  }
-  h2 {
-    font-size: clamp(28px, 2.1vw, 32px);
-  }
-  article {
-    border-top: 1px solid #dbe4ee;
-    padding: 15px 0 13px;
-  }
-  h3 {
-    font-size: 18px;
-    color: var(--blue);
-    margin-bottom: 5px;
-  }
-  nav {
-    flex-wrap: wrap;
-    gap: 4px clamp(18px, 2.1vw, 36px);
-  }
-  nav a {
-    font-size: 16px;
-    color: #38526c;
-    line-height: 2;
-  }
-  nav a:hover,
-  nav a:focus-visible {
-    color: var(--orange);
-    text-decoration: underline;
-    text-underline-offset: 5px;
+    margin-bottom: 28px;
   }
 </style>

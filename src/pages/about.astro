@@ -15,10 +15,12 @@ import Strength from "../components/about/Strength.astro";
     <a href="#quality">品质管理</a>
     <a href="#strength">核心优势</a>
   </nav>
-  <Intro />
-  <Factory />
-  <Quality />
-  <Strength />
+  <div data-repeat-reveal>
+    <Intro />
+    <Factory />
+    <Quality />
+    <Strength />
+  </div>
 </Site>
 <style>
   .tabs {
@@ -29,9 +31,9 @@ import Strength from "../components/about/Strength.astro";
     box-shadow: 0 4px 14px #122c4a15;
   }
   .tabs a {
-    padding: 22px 25px;
-    font-weight: bold;
-    font-size: 21px;
+    padding: 16px 25px;
+    font-weight: 500;
+    font-size: var(--type-body);
   }
   .tabs a:hover,
   .tabs [aria-current] {

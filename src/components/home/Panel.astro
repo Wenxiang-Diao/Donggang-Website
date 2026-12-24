@@ -52,10 +52,10 @@ const { title, href, label, reverse } = Astro.props;
     mask-image: linear-gradient(270deg, transparent, black 55%);
   }
   h2 {
-    font-size: clamp(28px, 2.1vw, 32px);
+    font-size: var(--type-section);
   }
   p {
-    font-size: 16px;
+    font-size: var(--type-body);
     max-width: 465px;
     line-height: 2;
     margin: 16px 0 26px;
