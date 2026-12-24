@@ -64,3 +64,7 @@ date: "2026-01-01"
 编辑 src/data/home.json 中的 company。years 表示成立年数，area 使用平方米，precision 使用毫米。未确认的数据保留 null，页面显示横线。regions 填写省级地区简称，地图与数量同步更新。
 
 地图组件在 src/components/home/SalesMap.astro。src/data/provinces.json 由 [DataV 省级边界数据](https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json) 投影生成，日本轮廓采用 [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) 数据，保留北京标记和省界，供本地设计预览。上线前核实地图使用条件及最终底图。
+
+## 产品应用
+
+首页和 /applications/ 共用 src/components/applications/Showcase.astro。开发预览可切换两处的 A、B、C 排版，暂以 A 为默认。src/data/applications.json 每条记录的 id 对应设备分类。position 指定无品牌设备示意图在 applications.png 拼图中的位置。blades 存放对应叶片的产品 id 列表，preview 仅供本地演示一台设备关联多款叶片。正式构建不使用 preview，发布前核对配套关系并换用正式照片。

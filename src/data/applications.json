@@ -1,0 +1,34 @@
+[
+  {
+    "id": "pump",
+    "position": "left top",
+    "title": "旋片式真空泵",
+    "description": "转子带动叶片旋转，工作腔的容积随之变化，完成吸气、压缩和排气。",
+    "blades": ["pump"],
+    "preview": ["pump", "tools", "motor"]
+  },
+  {
+    "id": "tools",
+    "position": "right top",
+    "title": "气动风炮",
+    "description": "叶片在气动马达内随转子转动，将压缩空气的能量传递给冲击机构。",
+    "blades": ["tools"],
+    "preview": ["tools", "motor"]
+  },
+  {
+    "id": "motor",
+    "position": "left bottom",
+    "title": "气动马达",
+    "description": "叶片将马达内部分隔成多个工作腔，压缩空气推动转子旋转，输出扭矩。",
+    "blades": ["motor"],
+    "preview": ["motor", "pump", "tools"]
+  },
+  {
+    "id": "angle",
+    "position": "right bottom",
+    "title": "气动角磨机",
+    "description": "气动马达通过叶片驱动转子，再经传动机构带动磨片旋转。",
+    "blades": [],
+    "preview": ["tools", "pump"]
+  }
+]
